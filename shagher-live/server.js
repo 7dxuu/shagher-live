@@ -135,6 +135,14 @@ function parseRows(html) {
 async function loadFacultyCodes() {
   const res = await fetch(URL_, { headers: HEADERS });
   const html = await res.text();
+  console.log('--- diagnostic: GET', URL_);
+  console.log('status:', res.status, res.statusText);
+  console.log('content-length:', html.length);
+  console.log('contains "Request Rejected":', html.includes('Request Rejected'));
+  console.log('contains "name=\\"fac\\"":', html.includes('name="fac"'));
+  console.log('contains "<select":', html.includes('<select'));
+  console.log('first 500 chars:', JSON.stringify(html.slice(0, 500)));
+  console.log('--- end diagnostic ---');
   const sel = html.match(/<select[^>]*name="fac"[\s\S]*?<\/select>/);
   if (!sel) return [];
   return [...sel[0].matchAll(/<option[^>]*value="([^"]*)"/g)].map((m) => m[1]).filter(Boolean);
