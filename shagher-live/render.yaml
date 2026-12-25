@@ -1,0 +1,17 @@
+# Render Blueprint — optional, but lets Render auto-configure the service
+# from this file instead of you clicking through every setting by hand.
+# Dashboard > New > Blueprint > point at this repo.
+services:
+  - type: web
+    name: shagher-live
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: VAPID_PUBLIC
+        sync: false
+      - key: VAPID_PRIVATE
+        sync: false
+      - key: CONTACT_EMAIL
+        sync: false

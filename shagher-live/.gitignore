@@ -1,0 +1,4 @@
+node_modules/
+status.json
+subscriptions.json
+.env

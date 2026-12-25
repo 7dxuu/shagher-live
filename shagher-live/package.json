@@ -1,0 +1,13 @@
+{
+  "name": "shagher-live",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "poll-once": "node server.js --poll-once"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "web-push": "^3.6.7"
+  }
+}
